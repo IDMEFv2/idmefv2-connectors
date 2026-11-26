@@ -1,0 +1,40 @@
+key_kind,key,category,status,why
+mitre_technique,T1110,Access.Forced,attack,C.2 rank 12 example is a brute-force attack
+mitre_technique,T1078,Access.Compromise,attack,C.2 rank 9 covers stolen or guessed credentials used by an unauthorized individual
+mitre_technique,T1566,SocialEng.Phishing,attack,C.2 rank 128 names credential-harvesting email
+mitre_technique,T1195,SupplyChain.Compromise,attack,C.2 rank 132 example is a compromised software update
+mitre_technique,T1036,Fraud.Masquerade,attack,C.2 rank 60 covers assuming the identity of another process
+mitre_technique,T1046,Recon.Network,attack,C.2 rank 108 covers probing for hosts and open ports
+mitre_technique,T1595,Recon.Network,attack,C.2 rank 108 example is a port scan
+mitre_technique,T1105,Malware.Downloader,attack,C.2 rank 77 example is a script downloading a second-stage binary
+mitre_technique,T1219,Malware.Backdoor,attack,C.2 rank 75 example is a RAT installed on a workstation
+mitre_technique,T1486,Malware.Ransomware,attack,C.2 rank 78 covers encryption with a ransom demand
+mitre_technique,T1496,Malware.ResourceHijacking,attack,C.2 rank 76 has the same name and scope
+mitre_technique,T1485,Sabotage.Data,attack,C.2 rank 111 example is a database wiped
+mitre_technique,T1561,Sabotage.Data,attack,C.2 rank 111 covers deleting or corrupting data
+mitre_technique,T1565,Sabotage.Data,attack,C.2 rank 111 covers altering data to cause harm
+mitre_technique,T1490,Sabotage.Data,attack,C.2 rank 111 covers deleting data to disrupt operations
+mitre_technique,T1489,Sabotage.Disruption,attack,C.2 rank 113 covers disruption of essential services
+mitre_technique,T1498,Availability.DoS,attack,C.2 rank 31 Availability.DoS covers denial of service
+mitre_technique,T1499,Availability.DoS,attack,C.2 rank 31 Availability.DoS covers denial of service
+mitre_technique,T1685,Sabotage.Tampering,attack,C.2 rank 116 example is a disabled EDR agent
+mitre_technique,T1562,Sabotage.Tampering,attack,revoked by T1685 in ATT&CK v20 but still emitted by CrowdStrike (sample record 11)
+mitre_technique,T1059,Malware.Other,attack,C.2 rank 84 (l.5505-5512) example is fileless malware; TA0002 gave the same category before this row
+mitre_technique,T1204,Malware.Other,attack,C.2 rank 84: the endpoint sees the execution not the lure of SocialEng.Other (rank 131 l.6134); TA0002 gave the same category before this row
+mitre_tactic,TA0001,Access.Unauthorized,attack,C.2 rank 15 covers unauthorized access actual or attempted
+mitre_tactic,TA0002,Malware.Other,attack,C.2 rank 84 covers malicious software outside the specific subcategories
+mitre_tactic,TA0003,Access.Backdoor,attack,C.2 rank 7 covers a concealed method kept to bypass authentication
+mitre_tactic,TA0004,Access.Escalation,attack,C.2 rank 10 example is privilege escalation to domain admin
+mitre_tactic,TA0005,Malware.Other,attack,TA0005 is Stealth in ATT&CK v20 (Defense Evasion before); no closer C.2 value
+mitre_tactic,TA0112,Sabotage.Tampering,attack,C.2 rank 116 covers disabling security controls
+mitre_tactic,TA0006,Access.Compromise,attack,C.2 rank 9 covers stolen credentials
+mitre_tactic,TA0007,Recon.Other,attack,C.2 rank 110 example is DNS enumeration
+mitre_tactic,TA0008,Access.Unauthorized,attack,C.2 rank 15 covers unauthorized access to a system
+mitre_tactic,TA0009,Theft.Data,attack,C.2 rank 135 covers copying confidential data
+mitre_tactic,TA0010,Theft.Data,attack,C.2 rank 135 covers unauthorized copying of data
+mitre_tactic,TA0011,Malware.Backdoor,attack,C.2 rank 75 covers persistent remote access
+mitre_tactic,TA0040,Sabotage.Other,attack,C.2 rank 118 covers intentional damage outside the specific subcategories
+mitre_tactic,TA0043,Recon.Other,attack,C.2 rank 110 covers scanning or monitoring to identify resources
+cs_technique_id,CST0000,Malware.Adware,cs-unverified,technique name Adware/PUP in sample records 1 4 5 (meaning UNVERIFIED)
+cs_tactic_id,CSTA0004,Malware.Other,cs-unverified,tactic name Machine Learning with technique CST0008 Cloud-based ML (no public definition)
+cs_tactic_id,CSTA0001,Malware.Other,cs-unverified,tactic name Malware with technique CST0001 Malicious File (no public definition)

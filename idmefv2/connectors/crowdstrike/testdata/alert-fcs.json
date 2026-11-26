@@ -1,0 +1,21 @@
+{
+  "cid": "473f9c17ebff9cd112008460e7437885",
+  "composite_id": "473f9c17ebff9cd112008460e7437885:fcs:0f6b2d41c7e94a5f8a3b9e1d2c4f6a80",
+  "description": "Audit logging was turned off in a cloud account.",
+  "mitre_attack": [
+    {
+      "pattern_id": 20833,
+      "tactic": "Defense Evasion",
+      "tactic_id": "TA0005",
+      "technique": "Disable or Modify Cloud Logs",
+      "technique_id": "T1562.008"
+    }
+  ],
+  "product": "fcs",
+  "severity": 50,
+  "status": "new",
+  "tactic_id": "TA0005",
+  "technique_id": "T1562.008",
+  "timestamp": "2026-10-29T11:30:05.250Z",
+  "updated_timestamp": "2026-10-29T11:31:00.000000003Z"
+}

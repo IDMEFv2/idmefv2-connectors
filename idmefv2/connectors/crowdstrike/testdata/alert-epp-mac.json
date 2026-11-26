@@ -1,0 +1,33 @@
+{
+  "agent_id": "bb73afa30a91e6cec9215aa96bb80a9e",
+  "cid": "60c0a9f5cce28b23b478d1048e3cf750",
+  "composite_id": "60c0a9f5cce28b23b478d1048e3cf750:ind:bb73afa30a91e6cec9215aa96bb80a9e:7874135461-5745-78294945",
+  "created_timestamp": "2026-11-02T09:02:44.918204371Z",
+  "description": "A file classified as malicious by a cloud machine learning model.",
+  "device": {
+    "agent_version": "7.23.19508.0",
+    "device_id": "bb73afa30a91e6cec9215aa96bb80a9e",
+    "hostname": "mbp-0311.example.test",
+    "local_ip": "192.0.2.118",
+    "os_version": "macOS 15",
+    "platform_name": "Mac"
+  },
+  "filename": "Installer.pkg",
+  "filepath": "/Users/sam/Downloads/Installer.pkg",
+  "name": "CloudMLFile",
+  "pattern_id": 5745,
+  "platform": "Mac",
+  "product": "epp",
+  "scenario": "NGAV",
+  "severity": 50,
+  "sha256": "506a3e93706560bd5c67028388db7025452367cb205f1ffe4fc987f08e668bfd",
+  "status": "closed",
+  "tactic": "Machine Learning",
+  "tactic_id": "CSTA0004",
+  "technique": "Cloud-based ML",
+  "technique_id": "CST0008",
+  "timestamp": "2026-11-02T09:01:41.077Z",
+  "type": "ldt",
+  "updated_timestamp": "2026-11-02T10:01:44.906552187Z",
+  "user_name": "sam"
+}
