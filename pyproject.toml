@@ -7,6 +7,7 @@ dependencies = [
     'pyyaml',
     'requests',
     'jsonschema',
+    'referencing',
 ]
 requires-python = ">=3.10"
 authors = [

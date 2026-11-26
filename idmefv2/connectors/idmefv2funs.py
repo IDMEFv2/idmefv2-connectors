@@ -2,6 +2,7 @@
 Useful helper functions for IDMEFv2
 '''
 import datetime
+import re
 import uuid
 import socket
 
@@ -24,7 +25,7 @@ def idmefv2_convert_timestamp(ts: str) -> str:
     Returns:
         str: timestamp in IDMEFv2 format
     '''
-    i = datetime.datetime.fromisoformat(ts)
+    i = datetime.datetime.fromisoformat(re.sub(r'([+-]\d{2})(\d{2})$', r'\1:\2', ts))
     return i.isoformat()
 
 def idmefv2_my_local_ip() -> str:
