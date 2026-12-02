@@ -132,6 +132,23 @@ url = http://127.0.0.1:8888
 # if not defined, the request will NOT include HTTP Basic Auth
 # login = admin
 # password = password
+# Mutual TLS 1.3 (draft-lehmann-idmefv2-https-transport-07): needs a https url, cert and ca;
+# the password of an encrypted key comes from the IDMEFV2_TLS_KEY_PASSWORD environment variable
+# cert = /etc/idmefv2/client.pem
+# key, if the private key is not in the cert file
+# key = /etc/idmefv2/client.key
+# ca = /etc/idmefv2/manager-ca.pem
+# SHA-256 fingerprints of the approved server certificates, separated by spaces;
+# if not defined, any server certificate issued by ca is accepted
+# approved_peers =
+# Proxy URL for http and https; with TLS, it must be an http:// URL (the proxy tunnels the
+# TLS connection with CONNECT) and the proxy environment variables are ignored
+# proxy =
+# Request timeout, in seconds, above 0
+# timeout = 1.0
+# Tries per alert, from 1 to 20, on 408, 429, 5xx, network and TLS errors, with exponential
+# backoff; a Retry-After above 60 seconds ends the tries for this alert
+# retry_attempts = 1
 ```
 
 ### Sending alerts to Concerto SIEM

@@ -1,0 +1,43 @@
+{
+  "agent_id": "44882149f3ce7f7589685773fd86e6e7",
+  "cid": "473f9c17ebff9cd112008460e7437885",
+  "composite_id": "473f9c17ebff9cd112008460e7437885:ind:44882149f3ce7f7589685773fd86e6e7:3016988054-10421-88120",
+  "created_timestamp": "2026-10-29T16:02:44.500000001Z",
+  "description": "A process stopped the audit logging of the host.",
+  "device": {
+    "agent_version": "7.21.17605.0",
+    "device_id": "44882149f3ce7f7589685773fd86e6e7",
+    "hostname": "srv-db-07.example.test",
+    "local_ip": "192.0.2.77",
+    "os_version": "Debian 12",
+    "platform_name": "Linux"
+  },
+  "falcon_host_link": "https://falcon.example.test/activity-v2/detections/473f9c17ebff9cd112008460e7437885:ind:44882149f3ce7f7589685773fd86e6e7:3016988054-10421-88120",
+  "filename": "logctl",
+  "filepath": "/usr/local/bin/logctl",
+  "id": "ind:44882149f3ce7f7589685773fd86e6e7:3016988054-10421-88120",
+  "mitre_attack": [
+    {
+      "pattern_id": 10421,
+      "tactic": "Defense Evasion",
+      "tactic_id": "TA0005",
+      "technique": "Disable or Modify Cloud Logs",
+      "technique_id": "T1562.008"
+    }
+  ],
+  "pattern_disposition_description": "Detection, process allowed.",
+  "pattern_id": 10421,
+  "platform": "Linux",
+  "product": "epp",
+  "severity": 70,
+  "sha256": "10aed91ed14e7dc23891143e9da3186a1b34addc5fde6fc0880115f2124ee834",
+  "status": "in_progress",
+  "tactic": "Defense Evasion",
+  "tactic_id": "TA0005",
+  "technique": "Disable or Modify Cloud Logs",
+  "technique_id": "T1562.008",
+  "timestamp": "2026-10-29T16:02:40.117Z",
+  "type": "ldt",
+  "updated_timestamp": "2026-10-29T17:45:00.000000002Z",
+  "user_name": "svc-backup"
+}
