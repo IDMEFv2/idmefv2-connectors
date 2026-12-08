@@ -113,6 +113,7 @@ def fixture_serve():
         httpd = _Server(handler, tls, replies)
         if tls:
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
             context.load_cert_chain(PKI / f'{cert}.pem', PKI / f'{cert}.key')
             context.verify_mode = ssl.CERT_REQUIRED
             context.load_verify_locations(PKI / 'ca.pem')
