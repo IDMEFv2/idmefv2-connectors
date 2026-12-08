@@ -399,6 +399,7 @@ def test_the_tls_testserver_takes_mutual_tls_13_over_persistent_http11(testserve
     with pytest.raises(requests.ConnectionError):  # no client certificate
         requests.post(url(testserver), data=VALID_MESSAGE, verify=str(PKI / 'ca.pem'), timeout=5)
     tls12 = ssl.create_default_context(cafile=str(PKI / 'ca.pem'))
+    tls12.minimum_version = ssl.TLSVersion.TLSv1_2
     tls12.maximum_version = ssl.TLSVersion.TLSv1_2
     tls12.load_cert_chain(PKI / 'client.pem', PKI / 'client.key')
     with socket.create_connection(('127.0.0.1', testserver.server_port)) as sock:
