@@ -18,6 +18,8 @@ The `idmefv2.connectors.testserver` Python module can be run directly. Command l
 
 - `--port=PORT`: port to listen on
 - `log-level=LEVEL`: logging lever, as in Python `logging`
+- `--schema=PATH`: validate messages with `jsonschema` against the JSON schema file `PATH` instead of the IDMEFv2 Python library; an invalid message gets a HTTP 400 response with the first validation error message
+- `--tls-cert=PATH`, `--tls-key=PATH`, `--tls-ca=PATH`: serve HTTPS with TLS 1.3 only, with the server certificate `--tls-cert` and its private key `--tls-key` (omit it when the key is in the certificate file), and require a client certificate issued by the CA `--tls-ca`; connections are persistent HTTP/1.1. `../testdata/tls` has test-only certificates
 
 For example:
 

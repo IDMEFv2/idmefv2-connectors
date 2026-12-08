@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "customerIDString": "52b08380ee64e4a99dde5d1ad66e0fd5",
+    "eventCreationTime": 1793179211987,
+    "eventType": "EppDetectionSummaryEvent",
+    "offset": 482113,
+    "version": "1.0"
+  },
+  "event": {
+    "AgentId": "6c519d8dd158539856163fcd15fa6cfa",
+    "AggregateId": "aggind:6c519d8dd158539856163fcd15fa6cfa:7446641789",
+    "CommandLine": "\"C:\\Users\\renee\\Downloads\\toolbar_setup.exe\" /silent",
+    "CompositeId": "52b08380ee64e4a99dde5d1ad66e0fd5:ind:6c519d8dd158539856163fcd15fa6cfa:7446641789-5702-30169880",
+    "Description": "A file classified as a potentially unwanted program was written to disk.",
+    "FalconHostLink": "https://falcon.example.test/activity-v2/detections/52b08380ee64e4a99dde5d1ad66e0fd5:ind:6c519d8dd158539856163fcd15fa6cfa:7446641789-5702-30169880?_cid=52b08380ee64e4a99dde5d1ad66e0fd5",
+    "FileName": "toolbar_setup.exe",
+    "FilePath": "\\Device\\HarddiskVolume3\\Users\\renee\\Downloads\\toolbar_setup.exe",
+    "Hostname": "ws-0142.example.test",
+    "LocalIP": "192.0.2.41",
+    "MD5String": "e576f3bce6009b43b37e8d7673784523",
+    "MitreAttack": [
+      {
+        "PatternID": 5702,
+        "Tactic": "Machine Learning",
+        "TacticID": "CSTA0004",
+        "Technique": "Potentially Unwanted Program",
+        "TechniqueID": "CST0000"
+      }
+    ],
+    "Name": "PotentiallyUnwantedProgram",
+    "PatternDispositionDescription": "Prevention, file quarantined.",
+    "PatternId": 5702,
+    "SHA256String": "1753092471a652f8f3d97b318e9efc96d6784c97bc9994f4980ceb3d1f16500a",
+    "Severity": 30,
+    "SeverityName": "Low",
+    "Tactic": "Machine Learning",
+    "Technique": "Potentially Unwanted Program",
+    "Type": "ldt",
+    "UserName": "renée"
+  }
+}

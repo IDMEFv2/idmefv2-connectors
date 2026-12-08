@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "customerIDString": "60c0a9f5cce28b23b478d1048e3cf750",
+    "eventCreationTime": 1793607300412,
+    "eventType": "EppDetectionSummaryEvent",
+    "offset": 517204,
+    "version": "1.0"
+  },
+  "event": {
+    "AgentId": "e9231a66e138f7760eab311f0e9004ce",
+    "CompositeId": "60c0a9f5cce28b23b478d1048e3cf750:ind:e9231a66e138f7760eab311f0e9004ce:5376159732-10304-32925107",
+    "Description": "A file classified as malware was written in a container.",
+    "FileName": "payload.bin",
+    "FilePath": "/var/lib/app/payload.bin",
+    "Hostname": "node-07.k8s.example.test",
+    "LocalIP": "192.0.2.77",
+    "MitreAttack": [
+      {
+        "PatternID": 10304,
+        "Tactic": "Malware",
+        "Technique": "Malicious File"
+      }
+    ],
+    "PatternId": 10304,
+    "SHA256String": "060029c99d4e872ec7cd60db8f48b15b72a59884c659c97509ee3c00215d429f",
+    "Severity": 70,
+    "SeverityName": "High",
+    "Tactic": "Malware",
+    "Technique": "Malicious File"
+  }
+}
