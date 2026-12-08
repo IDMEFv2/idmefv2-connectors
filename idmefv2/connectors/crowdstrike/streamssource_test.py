@@ -152,6 +152,7 @@ class _Feed(http.server.ThreadingHTTPServer):
         self.released = threading.Event()
         self.reset = threading.Event()
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(PKI / 'server.pem', PKI / 'server.key')
         self.socket = context.wrap_socket(self.socket, server_side=True)
 
