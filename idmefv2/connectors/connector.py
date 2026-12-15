@@ -5,11 +5,14 @@ import abc
 from argparse import ArgumentParser
 import json
 import logging
+import math
+import os
+import re
 import sys
 from typing import Union
 import requests
 from .configuration import Configuration
-from .idmefv2client import IDMEFv2Client
+from .idmefv2client import IDMEFv2Client, RetryPolicy, TLSOptions
 from .jsonconverter import JSONConverter
 from .filetailer import FileTailer
 
@@ -23,6 +26,46 @@ class ConnectorArgumentParser(ArgumentParser):
         super().__init__(description=description)
         self.add_argument('-c', '--conf', help='give configuration file', dest='conf_file',
                           required=True)
+
+def _idmefv2_client(cfg: Configuration) -> IDMEFv2Client:
+    '''
+    Creates the IDMEFv2 HTTP client from the [idmefv2] section, where an empty key is absent.
+    The password of the TLS key comes from the IDMEFV2_TLS_KEY_PASSWORD environment variable.
+    '''
+    def option(key):
+        return cfg.get('idmefv2', key, fallback=None) or None
+
+    tls = None
+    if any(option(key) for key in ('cert', 'key', 'ca', 'approved_peers')):
+        if not (option('cert') and option('ca')):
+            raise ValueError('[idmefv2] TLS needs both cert and ca')
+        peers = frozenset(peer.replace(':', '').lower()
+                          for peer in (option('approved_peers') or '').split())
+        if not all(re.fullmatch('[0-9a-f]{64}', peer) for peer in peers):
+            raise ValueError('[idmefv2] approved_peers takes SHA-256 fingerprints, 64 hex digits')
+        tls = TLSOptions(cert_file=option('cert'), key_file=option('key'), ca_file=option('ca'),
+                         key_password=os.environ.get('IDMEFV2_TLS_KEY_PASSWORD'),
+                         approved_peers=peers)
+    timeout = option('timeout') or '1.0'
+    try:
+        seconds = float(timeout)
+    except ValueError:
+        seconds = math.nan
+    if not 0 < seconds < math.inf:
+        raise ValueError(f'[idmefv2] timeout takes seconds above 0, got {timeout}')
+    retry_attempts = option('retry_attempts')
+    # 20 tries already wait up to 14 minutes with the default backoff
+    if retry_attempts and not (retry_attempts.isdecimal() and 1 <= int(retry_attempts) <= 20):
+        raise ValueError(f'[idmefv2] retry_attempts takes an integer from 1 to 20, '
+                         f'got {retry_attempts}')
+    return IDMEFv2Client(cfg.get('idmefv2', 'url'),
+                         login=cfg.get('idmefv2', 'login', fallback=None),
+                         password=cfg.get('idmefv2', 'password', fallback=None),
+                         verify=cfg.getboolean('idmefv2', 'verify', fallback=True),
+                         tls=tls,
+                         retry=RetryPolicy(int(retry_attempts)) if retry_attempts else None,
+                         proxy=option('proxy'),
+                         timeout=seconds)
 
 class Connector(abc.ABC):
     '''
@@ -43,16 +86,10 @@ class Connector(abc.ABC):
             logging.basicConfig(level=level)
         self.logger = logging.getLogger(name + '-connector')
         self.logger.info("%s connector started", name)
-
-        url = cfg.get('idmefv2', 'url')
-        login = cfg.get('idmefv2', 'login', fallback=None)
-        password = cfg.get('idmefv2', 'password', fallback=None)
-        verify = cfg.getboolean('idmefv2', 'verify', fallback=True)
-        self.idmefv2_client = IDMEFv2Client(url, login=login, password=password, verify=verify)
-
+        self.idmefv2_client = _idmefv2_client(cfg)
         self.converter = converter
 
-    def alert(self, a: Union[str, bytes, dict]):
+    def alert(self, a: Union[str, bytes, dict]) -> bool:
         '''
         Process an alert:
             - converts parameter to JSON
@@ -61,6 +98,10 @@ class Connector(abc.ABC):
 
         Args:
             a (Union[str,bytes,dict]): the origin alert
+
+        Returns:
+            bool: True when the IDMEFv2 server acknowledged the converted alert with a 2xx;
+                False when the converter declined the alert or when the send failed
         '''
         self.logger.debug("received %s", a)
         if isinstance(a, (str, bytes)):
@@ -71,9 +112,19 @@ class Connector(abc.ABC):
         if converted:
             self.logger.info("sending IDMEFv2 alert %s", str(idmefv2_alert))
             try:
-                self.idmefv2_client.post(idmefv2_alert)
+                # a redirect is no acknowledgement, and following it turns the POST into a GET
+                response = self.idmefv2_client.post(idmefv2_alert, allow_redirects=False)
+            except requests.HTTPError as e:
+                response = e.response
             except requests.RequestException as e:
                 self.logger.error('POST failed with error %s', str(e))
+                return False
+            if 200 <= response.status_code < 300:
+                return True
+            # not str(HTTPError), whose URL may carry user information
+            self.logger.error('POST failed with status %d %s', response.status_code,
+                              response.reason)
+        return False
 
     @abc.abstractmethod
     def run(self):

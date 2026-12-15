@@ -1,0 +1,36 @@
+{
+  "agent_id": "e9231a66e138f7760eab311f0e9004ce",
+  "cid": "60c0a9f5cce28b23b478d1048e3cf750",
+  "composite_id": "60c0a9f5cce28b23b478d1048e3cf750:ind:e9231a66e138f7760eab311f0e9004ce:5376159732-10304-32925107",
+  "container_id": "1ebc9ed799c024b09a8e36b88a0d5024d6bd529781e1b19295580e13ee941d7b",
+  "created_timestamp": "2026-11-02T08:15:00.412873655Z",
+  "data_domains": [
+    "Cloud"
+  ],
+  "description": "A file classified as malware was written in a container.",
+  "device": {
+    "agent_version": "7.24.18002.0",
+    "device_id": "e9231a66e138f7760eab311f0e9004ce",
+    "hostname": "node-07.k8s.example.test",
+    "k8s_cluster_id": "97210c690b1bc529478a9b511379a03b",
+    "local_ip": "192.0.2.77",
+    "os_version": "Ubuntu 24.04",
+    "platform_name": "Linux"
+  },
+  "filename": "payload.bin",
+  "filepath": "/var/lib/app/payload.bin",
+  "name": "MaliciousFileWritten",
+  "pattern_id": 10304,
+  "platform": "Linux",
+  "product": "epp",
+  "severity": 70,
+  "sha256": "060029c99d4e872ec7cd60db8f48b15b72a59884c659c97509ee3c00215d429f",
+  "status": "new",
+  "tactic": "Malware",
+  "tactic_id": "CSTA0001",
+  "technique": "Malicious File",
+  "technique_id": "CST0001",
+  "timestamp": "2026-11-02T08:14:01.330Z",
+  "type": "ldt",
+  "updated_timestamp": "2026-11-02T08:15:00.412873655Z"
+}
