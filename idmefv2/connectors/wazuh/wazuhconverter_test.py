@@ -3,8 +3,14 @@
 Tests for the Wazuh converter
 '''
 
-from .wazuhconverter import WazuhConverter
+from configparser import ConfigParser
+from copy import deepcopy
 import json
+from unittest.mock import Mock
+from uuid import UUID
+
+from .. import connector
+from .wazuhconverter import WazuhConverter
 
 from idmefv2.message import Message, SerializedMessage
 
@@ -50,6 +56,66 @@ def test_alert_6():
     _validate_idmefv2_message(i)
     assert i['Priority'] == 'Medium'
     assert i['Attachment'][0]['Size'] == 58
+
+def test_fim_observations_do_not_assert_credential_compromise(monkeypatch):
+    # Complete synthetic FIM observations; no evidence of unauthorized credential use.
+    event = {
+        'timestamp': '2026-09-20T08:30:00+0000',
+        'rule': {'id': '554', 'description': 'File added to the system.', 'level': 5},
+        'agent': {'name': 'example-agent', 'ip': '192.0.2.10'},
+        'syscheck': {
+            'path': '/example/fixture.txt',
+            'event': 'added',
+            'size_after': '3',
+            'sha1_after': 'a9993e364706816aba3e25717850c26c9cd0d89d',
+            'sha256_after': 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',
+        },
+    }
+    modified = deepcopy(event)
+    modified['rule'] = {'id': '550', 'description': 'Integrity checksum changed.', 'level': 7}
+    modified['syscheck']['event'] = 'modified'
+
+    # Exercise the real conversion and dispatch path without sending network requests.
+    client = Mock()
+    client.post.return_value.status_code = 200
+    monkeypatch.setattr(connector, '_idmefv2_client', lambda _cfg: client)
+    receiver = connector.LogFileConnector(
+        'wazuh', ConfigParser(), WazuhConverter(), '/example/alerts.json'
+    )
+
+    for index, source in enumerate((event, modified), start=1):
+        assert receiver.alert(json.dumps(source))
+        assert client.post.call_count == index
+        output = client.post.call_args.args[0]
+        _validate_idmefv2_message(output)
+        assert UUID(output['ID']).version == 4
+        assert output['Version'] == '2.D.V08'
+        assert output['CreateTime'] == '2026-09-20T08:30:00+00:00'
+        assert output['Type'] == ['Cyber']
+        assert 'Category' not in output
+        assert output['Priority'] == ('Low' if index == 1 else 'Medium')
+        assert output['Description'] == source['rule']['description']
+        assert output['Analyzer'] == {
+            'IP': '192.0.2.10',
+            'Name': 'example-agent',
+            'Model': 'Wazuh',
+            'Category': ['END.HIDS'],
+            'Data': ['File'],
+            'Method': ['Integrity'],
+        }
+        assert output['Attachment'] == [{
+            'Name': 'syscheck',
+            'FileName': source['syscheck']['path'],
+            'Hash': ['sha-1:' + source['syscheck']['sha1_after'],
+                     'sha-256:' + source['syscheck']['sha256_after']],
+            'Size': 3,
+        }]
+
+    unsupported = deepcopy(event)
+    unsupported.pop('syscheck')
+    assert not receiver.alert(json.dumps(unsupported))
+    assert client.post.call_count == 2
+
 
 WAZUH_ALERT_1 = {
   "timestamp": "2025-04-16T09:02:57.556+0000",
