@@ -50,7 +50,8 @@ class WazuhConverter(JSONConverter):
         'Version': '2.D.V08',
         'ID': idmefv2_uuid,
         'CreateTime': (idmefv2_convert_timestamp, '$.timestamp'),
-        'Category': ['Access.Compromise'],
+        # A file integrity observation alone does not establish credential compromise.
+        # Alert.Category is optional in IDMEFv2 draft 08.
         'Priority': (convert_level, '$.rule.level'),
         'Description' : '$.rule.description',
         "Type": ["Cyber"],
